@@ -4,7 +4,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
 project = 'stb | C/C++ libraries'
-author = "Sean Barrett and stb contributors; fork by AkarisDimitry"
+author = "Sean Barrett and stb contributors; fork by Juan Manuel Lombardi"
 release = '0.1.0'
 extensions = ['sphinx.ext.mathjax', 'sphinx.ext.viewcode']
 html_theme = "sphinx_rtd_theme"
