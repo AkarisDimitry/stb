@@ -1,3 +1,8 @@
 *.o
 *.obj
 *.exe
+/build/
+/build-*/
+/docs/_build/
+__pycache__/
+*.pyc

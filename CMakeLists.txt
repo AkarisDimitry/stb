@@ -1,0 +1,35 @@
+cmake_minimum_required(VERSION 3.18)
+project(stb_examples LANGUAGES C CXX)
+
+include(CTest)
+add_library(stb_headers INTERFACE)
+add_library(stb::headers ALIAS stb_headers)
+target_include_directories(stb_headers INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}")
+
+add_library(stb_example_impl STATIC examples/stb_implementation.c)
+target_link_libraries(stb_example_impl PUBLIC stb::headers)
+target_compile_features(stb_example_impl PUBLIC c_std_99)
+if(NOT MSVC)
+    target_link_libraries(stb_example_impl PUBLIC m)
+endif()
+
+add_executable(stb_gallery examples/gallery.c)
+target_link_libraries(stb_gallery PRIVATE stb_example_impl)
+
+if(BUILD_TESTING)
+    add_executable(stb_portable_checks tests/portable/checks.c)
+    target_link_libraries(stb_portable_checks PRIVATE stb_example_impl)
+    add_test(NAME portable_checks COMMAND stb_portable_checks)
+
+    add_executable(stb_cpp_checks tests/portable/checks.cpp)
+    target_compile_features(stb_cpp_checks PRIVATE cxx_std_11)
+    target_link_libraries(stb_cpp_checks PRIVATE stb_example_impl)
+    add_test(NAME cpp_checks COMMAND stb_cpp_checks)
+
+    add_executable(stb_callback_regression tests/test_data_after_image.c)
+    target_link_libraries(stb_callback_regression PRIVATE stb::headers)
+    if(NOT MSVC)
+        target_link_libraries(stb_callback_regression PRIVATE m)
+    endif()
+    add_test(NAME callback_regression COMMAND stb_callback_regression)
+endif()
